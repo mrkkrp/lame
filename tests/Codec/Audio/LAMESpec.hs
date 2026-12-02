@@ -3,7 +3,6 @@
 
 module Codec.Audio.LAMESpec (spec) where
 
-import Codec.Audio.LAME
 import Control.Monad
 import Data.Text (Text)
 import Data.Text qualified as T
@@ -13,6 +12,8 @@ import System.Directory
 import System.FilePath
 import System.IO.Temp (withSystemTempDirectory)
 import Test.Hspec
+
+import Codec.Audio.LAME
 
 data Info = Info
   { infoTitle :: Title,

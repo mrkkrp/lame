@@ -23,7 +23,6 @@ module Codec.Audio.LAME
   )
 where
 
-import Codec.Audio.LAME.Internal qualified as I
 import Codec.Audio.Wave
 import Control.Monad
 import Control.Monad.Catch
@@ -36,6 +35,8 @@ import Data.Word
 import System.Directory
 import System.FilePath
 import System.IO
+
+import Codec.Audio.LAME.Internal qualified as I
 
 -- | LAME encoder settings.
 --
@@ -208,7 +209,7 @@ data FilterSetup
 -- If you feed the encoder something else, 'I.LameUnsupportedSampleFormat'
 -- will be thrown.
 encodeMp3 ::
-  (MonadIO m) =>
+  MonadIO m =>
   -- | Encoder settings
   EncoderSettings ->
   -- | WAVE file to encode
@@ -267,7 +268,9 @@ encodeMp3 EncoderSettings{..} ipath' opath' = liftIO . I.withLame $ \l -> do
   forM_ encoderTagAlbum (I.id3TagSetTextInfo l "TALB")
   forM_ encoderTagYear (I.id3TagSetTextInfo l "TYER")
   forM_ encoderTagComment (I.id3TagSetComment l)
-  forM_ encoderTagTrack (uncurry renderTrackNumber >=> I.id3TagSetTextInfo l "TRCK")
+  forM_
+    encoderTagTrack
+    (uncurry renderTrackNumber >=> I.id3TagSetTextInfo l "TRCK")
   forM_ encoderTagGenre (I.id3TagSetTextInfo l "TCON")
   forM_ encoderAlbumArt (I.id3TagSetAlbumArt l)
   setupFilter I.setLowpassFreq I.setLowpassWidth l encoderLowpassFilter
