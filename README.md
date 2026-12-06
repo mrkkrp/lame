@@ -1,10 +1,9 @@
 # LAME for Haskell
 
-[![License BSD3](https://img.shields.io/badge/license-BSD3-brightgreen.svg)](http://opensource.org/licenses/BSD-3-Clause)
+[![License BSD3](https://img.shields.io/badge/license-BSD3-brightgreen.svg)](https://opensource.org/licenses/BSD-3-Clause)
 [![Hackage](https://img.shields.io/hackage/v/lame.svg?style=flat)](https://hackage.haskell.org/package/lame)
-[![Stackage Nightly](http://stackage.org/package/lame/badge/nightly)](http://stackage.org/nightly/package/lame)
-[![Stackage LTS](http://stackage.org/package/lame/badge/lts)](http://stackage.org/lts/package/lame)
-[![CI](https://github.com/mrkkrp/lame/actions/workflows/ci.yaml/badge.svg)](https://github.com/mrkkrp/lame/actions/workflows/ci.yaml)
+[![Stackage Nightly](https://www.stackage.org/package/lame/badge/nightly)](https://www.stackage.org/nightly/package/lame)
+[![Stackage LTS](https://www.stackage.org/package/lame/badge/lts)](https://www.stackage.org/lts/package/lame)
 
 This is a high-level Haskell binding to the
 [LAME](http://lame.sourceforge.net/) encoder.
